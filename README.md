@@ -10,11 +10,34 @@ A technically knowledgeable relative, volunteer or IT helper prepares and mainta
 
 *Reduced-size browser-rendered preview of this repository, not a photograph of the original laptop.*
 
+## Why this project exists
+
+For generations, watching television meant switching it on and choosing a channel. That familiar interaction is worth preserving.
+
+Today, video is increasingly distributed across separate streaming services, websites and apps. A new Smart TV or streaming box may involve additional spending, setup, input selection, remote controls and unfamiliar menus. These options work well for many households, but they are not equally affordable or comfortable for everyone.
+
+An existing television and a retired laptop may be enough. Rather than replacing useful equipment, EglupeNet TV tries to make today's digital content approachable through a single, familiar starting point.
+
+Netflix, YouTube, Jellyfin and other services already offer their own content-selection interfaces. The challenge this project addresses is reaching those services, moving between them and finding the way back. It does not attempt to redesign the services themselves.
+
+The project has two equally important audiences:
+
+- **The viewer:** an older adult, or anyone who values predictable everyday navigation.
+- **The technical helper:** a relative, volunteer or IT enthusiast who prepares the device, selects useful links and maintains the system.
+
+The objective is to minimise the need for help during ordinary viewing, not to eliminate technical maintenance.
+
+See [Social purpose and design principles](docs/DESIGN.md) for the broader vision and success criteria.
+
 ## The red button
 
 Mark F4 with a red sticker. If the viewer gets lost while browsing, this key is intended to return to the familiar home screen. F5–F7 provide shortcuts to individual services. A mouse remains available for navigating their websites.
 
-This is a design goal, not a guarantee of recovery from every hardware, network or browser failure. The project is an early prototype.
+The Home action should take the viewer directly to a known starting point, regardless of browsing history or the current service. It should not depend on recognising an icon inside a particular website, repeatedly pressing Back or knowing which browser tab is active.
+
+The red sticker should also carry a clear label or tactile marker; colour alone is not sufficient for everyone.
+
+This is a design goal, not a guarantee of recovery from every hardware, network or browser failure. The current prototype still depends on a responsive browser and X11 session. Making recovery more reliable is a development priority.
 
 | Key | Action |
 | --- | --- |
@@ -72,11 +95,25 @@ For technical notes, see [Troubleshooting](docs/TROUBLESHOOTING.md) and [Test ch
 
 ## Roadmap
 
+- Make the Home action reliable from every supported viewing state; assess recovery from a frozen browser separately.
+- Reduce the number of steps between power-on and a favourite channel or service.
+- Explore direct shortcuts to favourite live channels, local media and other useful websites.
+
 - Test the reconstructed installation on physical hardware and document the result.
 - Add an easier way for the helper to configure favourite channels and websites.
 - Explore a separate wired USB numeric keypad with large, labelled Home, navigation and service keys. This is not implemented in v0.1.
 - Add photographs of the actual TV interface and labelled keyboard.
 - Collect feedback from older viewers and their technical helpers.
+
+## Help shape the project
+
+Programming experience is not required to contribute useful feedback. Older viewers, family members, caregivers, volunteers, accessibility practitioners and Linux enthusiasts are welcome.
+
+- [Share a viewing experience or suggest an improvement](https://github.com/andrejsboka/eglupe-tv/issues/new?template=viewer-feedback.md).
+- [Report an installation or technical problem](https://github.com/andrejsboka/eglupe-tv/issues/new?template=technical-problem.md).
+- [View existing issues and development ideas](https://github.com/andrejsboka/eglupe-tv/issues).
+
+Please focus on real viewing situations: what the viewer wanted to watch, where the interaction became confusing, whether Home worked and whether help was needed. Feedback can be submitted by the viewer or their helper, with the viewer's consent where applicable. Do not include private information, credentials or identifiable photographs without permission.
 
 ## Privacy and security
 
