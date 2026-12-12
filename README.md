@@ -6,9 +6,9 @@ EglupeNet TV is a low-cost, keyboard-first Smart TV interface designed for older
 
 A technically knowledgeable relative, volunteer or IT helper prepares and maintains the system. The aim is to make everyday viewing independent, without requiring the viewer to understand Linux, browser tabs or system settings.
 
-![Home screen, rendered from the repository's HTML](docs/screenshots/home.png)
+![EglupeNet TV concept: an older viewer, a reused laptop and television, and a red Home key](docs/images/one_red_button_simple_viewing.png)
 
-*Reduced-size browser-rendered preview of this repository, not a photograph of the original laptop.*
+*AI-generated concept illustration of the intended viewing experience. It is not a photograph of the prototype; one-button recovery is a design goal, not a guarantee.*
 
 ## Why this project exists
 
@@ -28,6 +28,12 @@ The project has two equally important audiences:
 The objective is to minimise the need for help during ordinary viewing, not to eliminate technical maintenance.
 
 See [Social purpose and design principles](docs/DESIGN.md) for the broader vision and success criteria.
+
+## Prototype interface
+
+![Home screen, rendered from the repository's HTML](docs/screenshots/home.png)
+
+*Reduced-size browser-rendered preview of the repository interface, not a photograph of the original laptop.*
 
 ## The red button
 
