@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EglupeNet TV</title>
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script>
+<script src="menu.js" defer></script>
+</head>
+<body>
+<main>
+  <header><h1>EglupeNet TV</h1><p>Choose what to watch</p></header>
+  <nav class="menu" aria-label="TV services">
+    <a class="tile netflix" href="https://www.netflix.com/"><span class="brand">NETFLIX</span><span class="key">F5</span></a>
+    <a class="tile youtube" href="https://www.youtube.com/"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="1" y="4" width="62" height="40" rx="10" fill="#fff"/><path d="M26 14 26 34 44 24Z" fill="#b90000"/></svg><span class="brand">YouTube</span><span class="key">F6</span></a>
+    <a class="tile jellyfin" id="jellyfin" href="https://jellyfin.org/" aria-disabled="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6C25 6 6 39 6 48Q6 58 32 58Q58 58 58 48C58 39 39 6 32 6Z" fill="none" stroke="#d9d4ff" stroke-width="6"/><path d="M32 25C27 25 19 41 19 45Q19 50 32 50Q45 50 45 45C45 41 37 25 32 25Z" fill="#d9d4ff"/></svg><span class="brand">Jellyfin</span><span class="key">F7</span></a>
+  </nav>
+  <p id="status" role="status" aria-live="polite"></p>
+  <footer><span class="home-key">F4</span><strong>Red button = Home</strong><span class="hint">Arrow keys to choose · Enter to open</span></footer>
+</main>
+</body>
+</html>

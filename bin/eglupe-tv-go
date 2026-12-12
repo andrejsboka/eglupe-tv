@@ -1,0 +1,30 @@
+#!/bin/bash
+# Navigate the existing browser window; never start another instance.
+set -euo pipefail
+case "${1:-}" in
+  home) url='file:///opt/eglupe-tv/menu/index.html' ;;
+  netflix) url='https://www.netflix.com/' ;;
+  youtube) url='https://www.youtube.com/' ;;
+  jellyfin) url=$(cat /etc/eglupe-tv/jellyfin.url); [[ "$url" =~ ^https?:// ]] || exit 1 ;;
+  *) exit 2 ;;
+esac
+: "${XDG_RUNTIME_DIR:?Start from the local graphical session}"
+exec 9>"$XDG_RUNTIME_DIR/eglupe-tv-go.lock"
+flock -n 9 || exit 0
+win=$(xdotool search --onlyvisible --class 'google-chrome' | head -n 1) || exit 1
+[[ -n "$win" ]] || exit 1
+xdotool windowactivate --sync "$win"
+xdotool key --clearmodifiers Escape
+sleep .3
+if xprop -id "$win" _NET_WM_STATE | grep -q FULLSCREEN; then
+  xdotool key F11
+  sleep .5
+fi
+xdotool key --clearmodifiers ctrl+l
+sleep .2
+xdotool type --clearmodifiers "$url"
+xdotool key Return
+sleep .5
+if ! xprop -id "$win" _NET_WM_STATE | grep -q FULLSCREEN; then
+  xdotool key F11
+fi

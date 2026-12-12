@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_config xmlns="http://openbox.org/3.4/rc">
+  <keyboard>
+    <keybind key="F4"><action name="Execute"><command>/usr/local/bin/eglupe-tv-go home</command></action></keybind>
+    <keybind key="F5"><action name="Execute"><command>/usr/local/bin/eglupe-tv-go netflix</command></action></keybind>
+    <keybind key="F6"><action name="Execute"><command>/usr/local/bin/eglupe-tv-go youtube</command></action></keybind>
+    <keybind key="F7"><action name="Execute"><command>/usr/local/bin/eglupe-tv-go jellyfin</command></action></keybind>
+    <keybind key="A-F4"><action name="Close"/></keybind>
+  </keyboard>
+</openbox_config>

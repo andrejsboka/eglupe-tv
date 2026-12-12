@@ -1,0 +1,14 @@
+#!/bin/sh
+# One X session, one browser. No repeated Chrome invocations.
+xset s off
+xset s noblank
+xset -dpms
+openbox --config-file /opt/eglupe-tv/openbox.xml &
+# Allow the window manager to initialise.
+sleep 1
+logdir=${XDG_RUNTIME_DIR:-/tmp}
+exec google-chrome --start-fullscreen --no-first-run \
+  --no-default-browser-check --disable-background-mode \
+  --disk-cache-size=67108864 \
+  file:///opt/eglupe-tv/menu/index.html \
+  > "$logdir/eglupe-tv.log" 2>&1

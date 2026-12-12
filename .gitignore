@@ -1,0 +1,8 @@
+*.log
+.env
+*.local
+*.url
+__pycache__/
+node_modules/
+*.swp
+browser-profile/
