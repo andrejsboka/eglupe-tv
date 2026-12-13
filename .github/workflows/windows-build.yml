@@ -1,0 +1,31 @@
+name: Windows preview build
+on:
+  push:
+    branches: [windows]
+    paths:
+      - 'windows/**'
+      - 'menu/**'
+      - '.github/workflows/windows-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile single Windows executable
+        shell: powershell
+        run: .\windows\build.ps1
+      - name: Write checksum
+        shell: powershell
+        run: |
+          $hash = (Get-FileHash dist/EglupeNet-TV-Setup.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  EglupeNet-TV-Setup.exe" | Set-Content dist/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EglupeNet-TV-Windows-preview
+          path: |
+            dist/EglupeNet-TV-Setup.exe
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
