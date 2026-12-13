@@ -88,7 +88,11 @@ static class Program {
     }
     static void Configure(string url,string password,bool auto) {
         var edge=Edge; // preflight
-        if(!Environment.Is64BitOperatingSystem || Environment.OSVersion.Version.Major<10)
+        IntPtr joinName; int joinStatus;
+        Check(NetGetJoinInformation(null,out joinName,out joinStatus),"Inspect Windows domain membership");
+        if(joinName!=IntPtr.Zero) NetApiBufferFree(joinName);
+        if(joinStatus==3) throw new InvalidOperationException("This preview is only for personally administered non-domain PCs.");
+        if(!Environment.Is64BitOperatingSystem)
             throw new InvalidOperationException("Windows 10/11 x64 required.");
         if(!String.IsNullOrEmpty(url)) {
             Uri u;
@@ -96,12 +100,12 @@ static class Program {
                 throw new InvalidOperationException("Jellyfin must be an HTTP(S) URL without embedded credentials.");
             url=u.AbsoluteUri;
         }
-        if(password.Length<12) throw new InvalidOperationException("Use a unique TV account password of at least 12 characters.");
+        if(password.Length<12 || password.Length>127) throw new InvalidOperationException("Use a unique TV account password of 12 to 127 characters.");
         string sid=AccountSid(); bool own=OwnedAccount(sid), created=false;
         if(sid!=null && !own) throw new InvalidOperationException("A TV account already exists and is not owned by this installer. No changes were made.");
         if(!own && (Directory.Exists(Dir) || TaskExists())) throw new InvalidOperationException("An installation directory or scheduled task already exists. Inspect it before continuing.");
         using(var k=LoginKey()) {
-            if(!File.Exists(OwnerFile) && auto && (Convert.ToString(k.GetValue("AutoAdminLogon"))=="1" || k.GetValue("DefaultPassword")!=null || Secret.Exists()))
+            if(auto && (Convert.ToString(k.GetValue("ForceAutoLogon"))=="1" || k.GetValue("DefaultPassword")!=null || (Convert.ToString(k.GetValue("AutoAdminLogon"))=="1" && (!File.Exists(OwnerFile) || !String.Equals(Convert.ToString(k.GetValue("DefaultUserName")),Account,StringComparison.OrdinalIgnoreCase))) || (!File.Exists(OwnerFile) && Secret.Exists())))
                 throw new InvalidOperationException("Existing automatic logon credentials detected. Disable the previous configuration first.");
         }
         if(own) {
@@ -219,6 +223,7 @@ static class Program {
     [DllImport("netapi32.dll",CharSet=CharSet.Unicode)] static extern uint NetUserDel(string server,string name);
     [DllImport("netapi32.dll",CharSet=CharSet.Unicode)] static extern uint NetLocalGroupAddMembers(string server,string group,uint level,ref LOCALGROUP_MEMBERS_INFO_3 info,uint count);
     [DllImport("netapi32.dll",CharSet=CharSet.Unicode)] static extern uint NetLocalGroupGetMembers(string server,string group,uint level,out IntPtr buf,uint max,out uint read,out uint total,ref IntPtr resume);
+    [DllImport("netapi32.dll",CharSet=CharSet.Unicode)] static extern uint NetGetJoinInformation(string server,out IntPtr name,out int status);
     [DllImport("netapi32.dll")] static extern uint NetApiBufferFree(IntPtr buf);
     [DllImport("advapi32.dll",CharSet=CharSet.Unicode,SetLastError=true)] static extern bool LogonUser(string user,string domain,string password,int type,int provider,out IntPtr token);
     [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr handle);
